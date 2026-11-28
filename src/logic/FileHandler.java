@@ -354,10 +354,19 @@ public class FileHandler {
                     int deptId = Integer.parseInt(parts[4].trim());
                     String position = parts[5].trim();
 
-                    // 1. Validation: Name must contain letters and spaces only
-                    if (!name.matches("^[a-zA-Z\\s]+$")) {
+                   // 1. Validation: Name must contain letters and spaces only
+                    boolean isValidName = !name.isEmpty();
+                    for (int i = 0; i < name.length(); i++) {
+                        char c = name.charAt(i);
+                        if (!Character.isLetter(c) && c != ' ') {
+                                 isValidName = false;
+                                         break;
+                                                                }
+                    }
+
+                    if (!isValidName) {
                         System.err.println("Skipping employee line (invalid name, letters only allowed): " + line);
-                        continue;
+                                        continue;
                     }
 
                     // 2. Validation: Age must be a positive integer (> 0)
