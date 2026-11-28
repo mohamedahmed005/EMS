@@ -12,7 +12,7 @@ public class Main {
             try {
                 UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
             } catch (Exception e) {
-                // Use Swing's default look and feel if the system one is unavailable.
+            
             }
 
             FileHandler fileHandler = new FileHandler(
@@ -21,7 +21,7 @@ public class Main {
             );
             EmployeeManager manager = new EmployeeManager(fileHandler);
 
-            // Warn immediately if duplicate IDs were found and removed
+           
             if (!manager.getDuplicateReports().isEmpty()) {
                 JOptionPane.showMessageDialog(null,
                         "Duplicate Employee IDs were found in the data file!\n"

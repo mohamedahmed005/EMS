@@ -8,7 +8,7 @@ import logic.EmployeeManager;
 import model.Employee;
 import model.FullTimeEmployee;
 
-/** Welcome message + summary cards, navigation buttons, CardLayout, Logout. */
+
 public class MainDashboardFrame extends JFrame {
     private final EmployeeManager manager;
     private final CardLayout cardLayout = new CardLayout();
@@ -28,7 +28,7 @@ public class MainDashboardFrame extends JFrame {
         setSize(1000, 650);
         setLocationRelativeTo(null);
 
-        // Header
+       
         JLabel lblTitle = new JLabel("Employee Management Dashboard");
         lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 20));
         lblTitle.setForeground(Color.WHITE);
@@ -44,13 +44,13 @@ public class MainDashboardFrame extends JFrame {
         headerPanel.add(lblTitle, BorderLayout.WEST);
         headerPanel.add(btnLogout, BorderLayout.EAST);
 
-        // Sidebar
+        
         navPanel.setBorder(BorderFactory.createEmptyBorder(15, 12, 15, 12));
         navPanel.setBackground(new Color(33, 47, 61));
         navPanel.setPreferredSize(new Dimension(220, 0));
         for (String[] n : new String[][]{{"Home / Overview", "HOME"}, {"Manage Employees", "EMPLOYEES"}, {"Manage Departments", "DEPARTMENTS"}}) addNavButton(navPanel, n[0], n[1]);
 
-        // Content
+        
         empPanel = new EmployeeManagementPanel(manager);
         contentPanel.add(buildHomePanel(), "HOME");
         contentPanel.add(empPanel, "EMPLOYEES");
@@ -89,7 +89,7 @@ public class MainDashboardFrame extends JFrame {
         return home;
     }
 
-    /** One summary card: small title on top, big value below, colored top stripe. */
+    
     private JPanel createCard(String title, JLabel value, Color accent) {
         JLabel lblCardTitle = new JLabel(title, SwingConstants.CENTER);
         lblCardTitle.setFont(new Font("Segoe UI", Font.BOLD, 13));
@@ -111,7 +111,7 @@ public class MainDashboardFrame extends JFrame {
 
     private JButton createButton(String text, Color bg) {
         JButton btn = new JButton(text);
-        btn.setUI(new BasicButtonUI()); // needed so colors show under the system look and feel
+        btn.setUI(new BasicButtonUI()); 
         btn.setFont(new Font("Segoe UI", Font.BOLD, 14));
         btn.setFocusable(false);
         btn.setBackground(bg);
@@ -147,8 +147,8 @@ public class MainDashboardFrame extends JFrame {
     }
 
     public void navigateTo(String panelName) {
-        if ("EMPLOYEES".equals(panelName)) empPanel.reloadDepartments(); // pick up departments added/removed in the other tab
-        else if ("HOME".equals(panelName)) refreshHome(); // pick up changes made in the other tabs
+        if ("EMPLOYEES".equals(panelName)) empPanel.reloadDepartments(); 
+        else if ("HOME".equals(panelName)) refreshHome();
         for (Component c : navPanel.getComponents()) ((JButton) c).setSelected(panelName.equals(c.getName()));
         cardLayout.show(contentPanel, panelName);
     }

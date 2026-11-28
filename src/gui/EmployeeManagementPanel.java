@@ -16,7 +16,7 @@ import model.PartTimeEmployee;
 
 public class EmployeeManagementPanel extends JPanel {
     private final EmployeeManager manager;
-    private int selectedEmployeeId = -1; // ID of the employee selected in the table (-1 = none)
+    private int selectedEmployeeId = -1; 
 
     private JTable tblEmployees;
     private DefaultTableModel tableModel;
@@ -34,7 +34,7 @@ public class EmployeeManagementPanel extends JPanel {
     private JComboBox<Department> cmbDepartment;
     private JComboBox<String> cmbType;
     private JComboBox<String> cmbFilterDept;
-    private JComboBox<String> cmbFilterType; // filter by Full-Time / Part-Time
+    private JComboBox<String> cmbFilterType; 
 
     private JLabel lblBasicSalary;
     private JLabel lblBonus;
@@ -120,7 +120,7 @@ public class EmployeeManagementPanel extends JPanel {
         cmbFilterType = new JComboBox<>(new String[]{"All Types", "Full-Time", "Part-Time"});
         JButton btnReset = new JButton("Show All");
 
-        // Live search: runs on every keystroke
+        
         txtSearch.getDocument().addDocumentListener(new DocumentListener() {
             @Override public void insertUpdate(DocumentEvent e) { applyFilter(); }
             @Override public void removeUpdate(DocumentEvent e) { applyFilter(); }
@@ -190,7 +190,7 @@ public class EmployeeManagementPanel extends JPanel {
         panel.add(field, gbc);
     }
 
-    // Public so it can be called after departments are added/removed elsewhere
+   
     public void reloadDepartments() {
         Department currentSelected = (Department) cmbDepartment.getSelectedItem();
         String currentFilter = (String) cmbFilterDept.getSelectedItem();
@@ -287,12 +287,12 @@ public class EmployeeManagementPanel extends JPanel {
         }
     }
 
-    // Filters by department + type + text (partial, case-insensitive match on ID or name)
+  
     private void applyFilter() {
         String selectedDept = (String) cmbFilterDept.getSelectedItem();
         String selectedType = (String) cmbFilterType.getSelectedItem();
         if (selectedDept == null || selectedType == null) {
-            return; // combo is being reloaded
+            return; 
         }
 
         String query = txtSearch.getText().trim().toLowerCase();

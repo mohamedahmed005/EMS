@@ -89,7 +89,7 @@ public abstract class Employee {
         this.position =pos.trim();
     }
 
-    /** Returns the common employee data as a CSV line. */
+  
     public String toFileString(){
         return employeeId + "," + fullName + "," + age + ","
                 + department.getDepartmentId() + "," + position;
