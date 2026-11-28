@@ -1,10 +1,10 @@
 package logic;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Set;
+import java.util.Map;
 import model.Department;
 import model.Employee;
 
@@ -15,6 +15,9 @@ public class EmployeeManager {
     private List<Employee> employees;
     private List<Department> departments;
     private final FileHandler fileHandler;
+
+    // Messages about duplicate IDs found (and removed) while loading the data file
+    private final List<String> duplicateReports = new ArrayList<>();
 
     public EmployeeManager(FileHandler fileHandler) {
         if (fileHandler == null) {
@@ -219,6 +222,14 @@ public class EmployeeManager {
         return new ArrayList<>(departments);
     }
 
+    /**
+     * Messages describing duplicate employee IDs that were found in the data file
+     * and removed while loading. Empty when the file was clean.
+     */
+    public List<String> getDuplicateReports() {
+        return new ArrayList<>(duplicateReports);
+    }
+
     // ----------------------------------------------------------- file i/o
 
     /** Saves departments and employees. Returns true only if both files were written. */
@@ -230,6 +241,8 @@ public class EmployeeManager {
 
     public void loadAll() {
         try {
+            duplicateReports.clear();
+
             List<Department> loadedDepartments = fileHandler.loadDepartments();
             loadedDepartments = (loadedDepartments == null)
                     ? new ArrayList<>() : new ArrayList<>(loadedDepartments);
@@ -247,12 +260,20 @@ public class EmployeeManager {
 
             List<Employee> loadedEmployees = fileHandler.loadEmployees(loadedDepartments);
             List<Employee> cleanEmployees = new ArrayList<>();
-            Set<Integer> seenIds = new HashSet<>();
+            Map<Integer, Employee> firstById = new HashMap<>();
             if (loadedEmployees != null) {
                 for (Employee e : loadedEmployees) {
-                    // a hand-edited file could contain a duplicate ID: keep the first one only
-                    if (e != null && seenIds.add(e.getEmployeeId())) {
+                    if (e == null) {
+                        continue;
+                    }
+                    Employee first = firstById.get(e.getEmployeeId());
+                    if (first == null) {
+                        firstById.put(e.getEmployeeId(), e);
                         cleanEmployees.add(e);
+                    } else {
+                        // a hand-edited file could contain a duplicate ID: keep the first one only
+                        duplicateReports.add("ID " + e.getEmployeeId() + ": \"" + e.getFullName()
+                                + "\" was removed (kept \"" + first.getFullName() + "\").");
                     }
                 }
             }
@@ -260,7 +281,8 @@ public class EmployeeManager {
             this.departments = loadedDepartments;
             this.employees = cleanEmployees;
 
-            if (seeded) {
+            // write the cleaned data back so the file no longer contains the duplicates
+            if (seeded || !duplicateReports.isEmpty()) {
                 saveAll();
             }
         } catch (Exception e) {
