@@ -390,8 +390,13 @@ public class EmployeeManagementPanel extends JPanel {
             return null;
         }
 
-        if (!InputValidator.isNotEmpty(position)) {
+            if (!InputValidator.isNotEmpty(position)) {
             showValidationError("Position is required.");
+            return null;
+        }
+
+        if (!position.matches(".*\\p{L}.*")) {
+            showValidationError("Position cannot be only numbers. It must contain letters.");
             return null;
         }
 
